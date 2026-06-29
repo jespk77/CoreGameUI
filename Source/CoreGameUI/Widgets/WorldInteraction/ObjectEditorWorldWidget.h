@@ -48,6 +48,9 @@ protected:
 
 	template<typename WidgetType = UObjectEditorWorldWidgetItemBase>
 	FORCEINLINE WidgetType* CreateNewWidget() {
+		if (WidgetClass && !ensureMsgf(WidgetClass->IsChildOf(WidgetType::StaticClass()),
+			TEXT("Class '%s' is not compatible with expected type '%s'"), *WidgetClass->GetName(), *WidgetType::StaticClass()->GetName())) return nullptr;
+
 		WidgetType* widget = CreateWidget<WidgetType>(this, WidgetClass);
 		check(widget);
 		FinishWidgetCreation(widget);

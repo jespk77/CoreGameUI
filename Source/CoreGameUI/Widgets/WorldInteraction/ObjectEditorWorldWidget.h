@@ -35,6 +35,12 @@ protected:
 	UPROPERTY(Category = "References", BlueprintReadOnly)
 	TArray<UObjectEditorWorldWidgetItemBase*> ConnectionWidgets;
 
+	template<typename WidgetType>
+	WidgetType* GetConnectionWidget(const int32 index) const {
+		if (!ConnectionWidgets.IsValidIndex(index)) return nullptr;
+		return Cast<WidgetType>(ConnectionWidgets[index]);
+	}
+
 	UFUNCTION(Category = "Widgets", BlueprintNativeEvent)
 	void OnWorldButtonPressed(UObjectEditorWorldWidgetItemBase* widget, const FKey& button);
 	virtual void OnWorldButtonPressed_Implementation(UObjectEditorWorldWidgetItemBase* widget, const FKey& button) { }

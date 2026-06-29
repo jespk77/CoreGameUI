@@ -4,17 +4,18 @@ public class CoreGameUI : ModuleRules {
     public CoreGameUI(ReadOnlyTargetRules target) : base(target) {
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
-        PublicDependencyModuleNames.AddRange(
-            [
-                "Core",
-                "BlueprintUtilities",
-            ]);
+        CppCompileWarningSettings.UnreachableCodeWarningLevel = WarningLevel.Warning;
+        CppCompileWarningSettings.ImplicitIntConversionWarningLevel = WarningLevel.Warning;
 
-        PrivateDependencyModuleNames.AddRange(
-            [
-                "CoreUObject", "Engine",
-                "InputCore",
-                "Slate", "SlateCore", "UMG",
-            ]);
+        PublicDependencyModuleNames.AddRange([
+            "Core",
+            "BlueprintUtilities",
+        ]);
+
+        PrivateDependencyModuleNames.AddRange([
+            "CoreUObject", "Engine",
+            "InputCore",
+            "Slate", "SlateCore", "UMG",
+        ]);
     }
 }

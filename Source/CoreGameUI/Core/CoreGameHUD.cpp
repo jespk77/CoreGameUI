@@ -1,6 +1,6 @@
 #include "CoreGameHUD.h"
 #include "CoreGameWidget.h"
-#include "CoreMainMenuWidget.h"
+#include "CoreMenuWidget.h"
 
 void ACoreGameHUD::BeginPlay() {
 	Super::BeginPlay();
@@ -10,17 +10,17 @@ void ACoreGameHUD::BeginPlay() {
 			MainGameWidgets.Add(widget);
 	}
 
-	if (!MainMenuWidgetClass.IsNull())
-		MainMenuWidget = UCoreGameWidget::ShowWidget<APlayerController, UCoreMainMenuWidget>(GetOwningPlayerController(), MainMenuWidgetClass.LoadSynchronous(), "MainMenuWidget");
+	if (!PauseMenuWidgetClass.IsNull())
+		PauseMenuWidget = UCoreGameWidget::ShowWidget<APlayerController, UCorePauseMenuWidget>(GetOwningPlayerController(), PauseMenuWidgetClass.LoadSynchronous(), "PauseMenuWidget");
 }
 
-inline bool ACoreGameHUD::IsMainMenuVisible() const {
-	return MainMenuWidget && MainMenuWidget->IsOpen();
+inline bool ACoreGameHUD::IsPauseMenuVisible() const {
+	return PauseMenuWidget && PauseMenuWidget->IsOpen();
 }
 
-void ACoreGameHUD::SetMainMenuVisible(bool visible) {
-	if (!MainMenuWidget) return;
+void ACoreGameHUD::SetPauseMenuVisible(bool visible) {
+	if (!PauseMenuWidget) return;
 
-	if (visible) MainMenuWidget->OpenMenu();
-	else MainMenuWidget->CloseMenu();
+	if (visible) PauseMenuWidget->OpenMenu();
+	else PauseMenuWidget->CloseMenu();
 }

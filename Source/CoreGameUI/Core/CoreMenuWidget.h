@@ -1,10 +1,10 @@
 #pragma once
 
 #include "CoreGameWidget.h"
-#include "CoreMainMenuWidget.generated.h"
+#include "CoreMenuWidget.generated.h"
 
 UCLASS(Abstract)
-class COREGAMEUI_API UCoreMainMenuWidget : public UCoreGameWidget {
+class COREGAMEUI_API UCorePauseMenuWidget : public UCoreGameWidget {
 	GENERATED_BODY()
 
 protected:
@@ -15,7 +15,7 @@ protected:
 	virtual void NativeDestruct() override;
 
 public:
-	UCoreMainMenuWidget(const FObjectInitializer& initializer = FObjectInitializer::Get());
+	UCorePauseMenuWidget(const FObjectInitializer& initializer = FObjectInitializer::Get());
 
 	UFUNCTION(Category = "Common Controls", BlueprintCallable)
 	virtual bool IsOpen() const { return IsVisible(); }

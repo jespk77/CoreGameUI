@@ -3,9 +3,6 @@
 #include "GameFramework/HUD.h"
 #include "CoreGameHUD.generated.h"
 
-class UCoreMainMenuWidget;
-class UCoreGameWidget;
-
 UCLASS()
 class COREGAMEUI_API ACoreGameHUD : public AHUD {
 	GENERATED_BODY()
@@ -14,19 +11,19 @@ public:
 	virtual void BeginPlay() override;
 
 	UPROPERTY(Category = "Widget Types", EditAnywhere, BlueprintReadWrite)
-	TSoftClassPtr<UCoreMainMenuWidget> MainMenuWidgetClass;
+	TSoftClassPtr<class UCorePauseMenuWidget> PauseMenuWidgetClass;
 	UPROPERTY(Category = "References", BlueprintReadOnly)
-	TObjectPtr<UCoreMainMenuWidget> MainMenuWidget;
+	TObjectPtr<class UCorePauseMenuWidget> PauseMenuWidget;
 
 	UPROPERTY(Category = "Widget Types", EditAnywhere, BlueprintReadWrite)
-	TArray<TSoftClassPtr<UCoreGameWidget>> MainGameWidgetClasses;
+	TArray<TSoftClassPtr<class UCoreGameWidget>> MainGameWidgetClasses;
 	UPROPERTY(Category = "References", BlueprintReadOnly)
-	TArray<TObjectPtr<UCoreGameWidget>> MainGameWidgets;
+	TArray<TObjectPtr<class UCoreGameWidget>> MainGameWidgets;
 
 	UFUNCTION(BlueprintCallable)
-	virtual inline bool IsMainMenuVisible() const;
+	virtual inline bool IsPauseMenuVisible() const;
 	UFUNCTION(BlueprintCallable)
-	virtual inline void ToggleMainMenuVisible() { SetMainMenuVisible(!IsMainMenuVisible()); }
+	virtual inline void TogglePauseMenuVisible() { SetPauseMenuVisible(!IsPauseMenuVisible()); }
 	UFUNCTION(BlueprintCallable)
-	virtual void SetMainMenuVisible(bool visible);
+	virtual void SetPauseMenuVisible(bool visible);
 };

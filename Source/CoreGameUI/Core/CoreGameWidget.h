@@ -23,6 +23,11 @@ public:
 		return widget;
 	}
 
+	template <typename WidgetClass>
+	WidgetClass* ShowWidget(TSubclassOf<WidgetClass> widgetClass = WidgetClass::StaticClass(), const FName widgetName = NAME_None) {
+		return ShowWidget<ThisClass, WidgetClass>(this, widgetClass, widgetName);
+	}
+
 	UFUNCTION(Category = "Widget Control", BlueprintCallable, meta = (DeterminesOutputType = "widgetClass"))
 	static UCoreGameWidget* ShowWidget(APlayerController* widgetOwner, TSubclassOf<UCoreGameWidget> widgetClass, const FName widgetName = NAME_None) {
 		return ShowWidget<APlayerController, UCoreGameWidget>(widgetOwner, widgetClass, widgetName);

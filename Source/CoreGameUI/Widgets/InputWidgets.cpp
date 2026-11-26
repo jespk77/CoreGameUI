@@ -74,6 +74,19 @@ bool UBooleanInputWidget::SetValue(const bool newValue) {
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
+TSharedRef<SSlider> UNumericInputWidget::CreateSlider() {
+	if (!Slider.IsValid()) {
+		SAssignNew(Slider, SSlider)
+		.IsEnabled(GetEnabled())
+		.MinValue(GetMinimum())
+		.MaxValue(GetMaximum())
+		.StepSize(GetStep())
+		.MouseUsesStep(true)
+		.OnValueChanged_Lambda([&](const float value) { SetValue(value); });
+	}
+	return Slider.ToSharedRef();
+}
+
 void UNumericInputWidget::UpdateWidget() {
 	const bool enabled = GetEnabled();
 	const float value = GetValue();
@@ -93,12 +106,11 @@ void UNumericInputWidget::UpdateWidget() {
 }
 
 void UNumericInputWidget::AddCustomElements() {
-	Container->AddSlot().Padding(5.f).FillWidth(1).MinWidth(100.f).AttachWidget(
-		SAssignNew(Slider, SSlider)
-		.IsEnabled(GetEnabled())
-		.MinValue(GetMinimum()).MaxValue(GetMaximum()).StepSize(GetStep()).MouseUsesStep(true)
-		.OnValueChanged_Lambda([&](const float value) { SetValue(value); })
-	);
+	if (ShowSlider) {
+		Container->AddSlot().Padding(5.f).FillWidth(1).MinWidth(100.f).AttachWidget(
+			CreateSlider()
+		);
+	}
 
 	Container->AddSlot().Padding(5.f).AutoWidth().AttachWidget(
 		SAssignNew(Text, SEditableText)
@@ -111,6 +123,19 @@ void UNumericInputWidget::AddCustomElements() {
 void UNumericInputWidget::ReleaseCustomElements() {
 	Slider.Reset();
 	Text.Reset();
+}
+
+void UNumericInputWidget::SynchronizeProperties() {
+	Super::SynchronizeProperties();
+	if (Container.IsValid()) {
+		if (Slider.IsValid() == ShowSlider) return;
+		
+		if (Slider.IsValid() && !ShowSlider) {
+			Container->RemoveSlot(Slider.ToSharedRef());
+			Slider.Reset();
+		}
+		else if (ShowSlider) Container->InsertSlot(0).AttachWidget(CreateSlider());
+	}
 }
 
 float UNumericInputWidget::SetValue(const float newValue) {

@@ -24,13 +24,13 @@ protected:
 	virtual void UpdateWidget();
 
 public:
-	UPROPERTY(Category = "Input Value", EditAnywhere, BlueprintReadWrite)
+	UPROPERTY(Category = "Appearance", EditAnywhere, BlueprintReadWrite)
 	FText DisplayName;
 
 	UPROPERTY(Category = "Input Value", EditAnywhere, BlueprintReadWrite)
 	bool IsReadOnly = false;
 
-	UPROPERTY(Category = "Input Value", EditAnywhere, BlueprintReadWrite)
+	UPROPERTY(Category = "Appearance", EditAnywhere, BlueprintReadWrite)
 	TEnumAsByte<EOrientation> LabelOrientation = Orient_Horizontal;
 
 	UFUNCTION(Category = "Input Value", BlueprintCallable)
@@ -73,11 +73,16 @@ UCLASS(ClassGroup = "Input Widgets")
 class COREGAMEUI_API UNumericInputWidget : public UInputWidgetBase {
 	GENERATED_BODY()
 
+	TSharedRef<class SSlider> CreateSlider();
+
 protected:
 	TSharedPtr<class SSlider> Slider;
 	TSharedPtr<class SEditableText> Text;
 
 	virtual void UpdateWidget() override;
+
+	UPROPERTY(Category = "Appearance", EditAnywhere, BlueprintReadWrite)
+	bool ShowSlider = true;
 
 	UPROPERTY(Category = "Input Value", EditAnywhere, BlueprintReadOnly)
 	float Value = 0.f;
@@ -90,6 +95,7 @@ protected:
 
 	virtual void AddCustomElements() override;
 	virtual void ReleaseCustomElements() override;
+	virtual void SynchronizeProperties() override;
 
 public:
 	UFUNCTION(Category = "Input Value", BlueprintCallable)

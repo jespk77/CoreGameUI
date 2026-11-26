@@ -18,7 +18,7 @@ inline bool ACoreGameHUD::IsPauseMenuVisible() const {
 	return PauseMenuWidget && PauseMenuWidget->IsOpen();
 }
 
-void ACoreGameHUD::SetPauseMenuVisible(bool visible) {
+void ACoreGameHUD::SetPauseMenuVisible(const bool visible) {
 	if (!PauseMenuWidget) return;
 
 	if (visible) PauseMenuWidget->OpenMenu();

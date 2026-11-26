@@ -7,9 +7,10 @@ UCLASS()
 class COREGAMEUI_API ACoreGameHUD : public AHUD {
 	GENERATED_BODY()
 
-public:
+protected:
 	virtual void BeginPlay() override;
 
+public:
 	UPROPERTY(Category = "Widget Types", EditAnywhere, BlueprintReadWrite)
 	TSoftClassPtr<class UCorePauseMenuWidget> PauseMenuWidgetClass;
 	UPROPERTY(Category = "References", BlueprintReadOnly)
@@ -20,10 +21,11 @@ public:
 	UPROPERTY(Category = "References", BlueprintReadOnly)
 	TArray<TObjectPtr<class UCoreGameWidget>> MainGameWidgets;
 
-	UFUNCTION(BlueprintCallable)
+	UFUNCTION(Category = "HUD Utilities", BlueprintCallable)
 	virtual inline bool IsPauseMenuVisible() const;
-	UFUNCTION(BlueprintCallable)
-	virtual inline void TogglePauseMenuVisible() { SetPauseMenuVisible(!IsPauseMenuVisible()); }
-	UFUNCTION(BlueprintCallable)
-	virtual void SetPauseMenuVisible(bool visible);
+	UFUNCTION(Category = "HUD Utilities", BlueprintCallable)
+	virtual void TogglePauseMenuVisible() { SetPauseMenuVisible(!IsPauseMenuVisible()); }
+
+	UFUNCTION(Category = "HUD Utilities", BlueprintCallable)
+	virtual void SetPauseMenuVisible(const bool visible);
 };

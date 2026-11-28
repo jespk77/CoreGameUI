@@ -272,7 +272,7 @@ void UButtonSelectionInputWidget::ReleaseCustomElements() {
 void UStringInputWidget::UpdateWidget() {
 	if (TextField) {
 		TextField->SetText(FText::FromString(GetValue()));
-		TextField->SetIsReadOnly(GetEnabled());
+		TextField->SetIsReadOnly(IsReadOnly);
 	}
 	Super::UpdateWidget();
 }
@@ -280,8 +280,9 @@ void UStringInputWidget::UpdateWidget() {
 void UStringInputWidget::AddCustomElements() {
 	Container->AddSlot().Padding(5.f).FillWidth(1.f).AttachWidget(
 		SAssignNew(TextField, SEditableTextBox)
-		.IsReadOnly(GetIsEnabled())
+		.IsReadOnly(IsReadOnly).ClearKeyboardFocusOnCommit(true).SelectAllTextWhenFocused(true).RevertTextOnEscape(false)
 		.Text(FText::FromString(Value)).MaximumLength(GetMaximumLength())
+		.OnTextCommitted_Lambda([&](const FText& text, const ETextCommit::Type& _) { SetValue(text.ToString()); })
 	);
 }
 
